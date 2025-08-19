@@ -1,0 +1,77 @@
+/* display dan visiblity */
+
+
+.block{
+    background-color: cyan; display: block; width: 200px;
+}   
+.inline{
+    background-color: rgb(159, 17, 159); display: inline; 
+
+}
+.inline-block{
+background-color: blueviolet; display: inline-block;
+
+
+}
+.none{
+     display: none;
+}
+.block{
+    display: block;
+}
+.visible{
+    background-color: cyan; visibility: visible;
+}
+.hidden{
+    visibility: hidden;
+}
+/* position float */
+
+.static{
+   position: static;   
+   border: 1px solid rgb(255, 0, 0);
+   text-align: center; 
+}
+.relative{
+   position: relative;   
+   top: 20px;
+   left: 30px;
+}
+.absolute{
+   position: absolute;   
+   top: 10px;
+   right: 10px;
+   width: 50px;
+   background-color: springgreen
+  
+}
+.fixed{
+   position: fixed;   
+   bottom: 20px;
+   right: 20px;
+   background-color: cyan;
+   padding: 10px;
+   border-radius: 10px;
+   
+}
+
+.box{
+    width: 100px;
+    height: 100px;
+    background-color: lightblue;
+    margin: 5px;
+}
+.container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 20px ;
+    background-color: lightgray;
+}
+/* float */
+
+.float {
+    float: right;
+    margin-left: 20px;
+    margin-bottom: 20px;
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Ayam Terbang dan Bertelur (Foto Netas)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin:0;
+    background: linear-gradient(#87ceeb, #fff 70%);
+    overflow: hidden;
+    font-family: system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  .scene {
+    position: relative;
+    width:100vw;
+    height:100vh;
+  }
+  .ground {
+    position: absolute;
+    bottom: 0;
+    left:0;
+    width:100%;
+    height:120px;
+    background: linear-gradient(#5b8a2b, #3f5f1f);
+    box-shadow: inset 0 8px 30px rgba(0,0,0,0.2);
+  }
+  .chicken-wrapper {
+    position: absolute;
+    left: 25%;
+    bottom: 120px;
+    width: 140px;
+    height: 140px;
+    pointer-events: none;
+    transform-origin: center bottom;
+    animation: startIdle 1s ease-out forwards;
+  }
+  @keyframes startIdle {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  .chicken {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transform-origin: center center;
+    animation: flap 0.4s ease-in-out infinite alternate;
+  }
+
+  @keyframes flap {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-4px) rotate(-2deg); }
+  }
+
+  .flying {
+    animation: flight 4s ease-in-out forwards;
+  }
+  @keyframes flight {
+    0% { transform: translate(0,0) scale(1); }
+    15% { transform: translate(50px,-120px) scale(1.05) rotate(2deg); }
+    40% { transform: translate(250px,-250px) scale(1.1) rotate(0deg); }
+    70% { transform: translate(350px,-220px) scale(1.05) rotate(-3deg); }
+    100% { transform: translate(300px,-200px) scale(1) rotate(0deg); }
+  }
+
+  .egg-container {
+    position: absolute;
+    width: 100px;
+    height: 120px;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+    z-index: 4;
+    transition: transform .5s ease-out;
+  }
+
+  .egg {
+    width: 100%;
+    height: 100%;
+    border-radius: 50% 50% 45% 45%;
+    background: radial-gradient(circle at 50% 40%, #fff 35%, #f2e5c8 100%);
+    position: relative;
+    box-shadow: inset -4px -4px 12px rgba(0,0,0,0.1), 0 8px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+  }
+
+  .crack {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s ease-in;
+    background:
+      repeating-linear-gradient(135deg, transparent, transparent 6px, rgba(0,0,0,0.03) 7px, rgba(0,0,0,0.03) 8px);
+    mix-blend-mode: multiply;
+    border-radius: inherit;
+  }
+
+  .photo-reveal {
+    position: absolute;
+    inset: 6px;
+    border-radius: 6px;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(.7);
+    transition: opacity .5s ease, transform .5s ease;
+    background: #111;
+  }
+  .photo-reveal img {
+    width:100%;
+    height:100%;
+    object-fit: cover;
+    display:block;
+  }
+
+  .message {
+    position: absolute;
+    bottom: 14px;
+    left:50%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,0.9);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size:14px;
+    font-weight:600;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+    backdrop-filter: blur(4px);
+  }
+
+  .sparkles {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+    z-index:3;
+  }
+  .sparkles .dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: gold;
+    filter: blur(1px);
+    opacity: 0;
+    animation: sparkle 1.2s ease-out forwards;
+  }
+  @keyframes sparkle {
+    0% { transform: translate(0,0) scale(0.3); opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(1.2); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="scene">
+    <div class="ground"></div>
+
+    <div class="chicken-wrapper" id="chickenWrap">
+      <!-- simple SVG ayam -->
+      <svg class="chicken" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="70" rx="38" ry="32" fill="#fff8e6" stroke="#e0cfa0" stroke-width="3"/>
+        <path d="M35,70 q20 -20 30 0 q-15 10 -30 0" fill="#f9e8d2"/>
+        <circle cx="60" cy="35" r="18" fill="#fff8e6" stroke="#e0cfa0" stroke-width="3"/>
+        <polygon points="60,35 75,38 60,42" fill="#f4b942"/>
+        <circle cx="53" cy="32" r="3" fill="#333"/>
+        <circle cx="67" cy="32" r="3" fill="#333"/>
+        <path d="M54,18 c5,-10 12,-10 17,0 q-5 -2 -10 0 q-5 -2 -7 0" fill="#e54b4b"/>
+        <path d="M50,100 l-5,10 M70,100 l5,10" stroke="#e54b4b" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="egg-container" id="eggContainer">
+      <div class="egg">
+        <div class="crack" id="crack"></div>
+        <div class="photo-reveal" id="photoReveal">
+          <img src="data:image/jpeg;base64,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" alt="Foto netas" />
+        </div>
+      </div>
+    </div>
+
+    <div class="sparkles" id="sparkles"></div>
+    <div class="message" id="msg">Ayam di tanah... siap terbang!</div>
+  </div>
+
+<script>
+  const chickenWrap = document.getElementById("chickenWrap");
+  const eggContainer = document.getElementById("eggContainer");
+  const crack = document.getElementById("crack");
+  const photo = document.getElementById("photoReveal");
+  const msg = document.getElementById("msg");
+  const sparkles = document.getElementById("sparkles");
+
+  setTimeout(() => {
+    msg.textContent = "Ayam mulai terbang dan langsung bertelur!";
+    chickenWrap.classList.add("flying");
+
+    setTimeout(() => {
+      eggContainer.style.transform = "translate(-50%, -50%) scale(1)";
+      createSparkles();
+      setTimeout(() => {
+        crack.style.opacity = 1;
+        msg.textContent = "Telur pecah!";
+        setTimeout(() => {
+          photo.style.opacity = 1;
+          photo.style.transform = "scale(1)";
+          msg.textContent = "Foto netas muncul!";  
+        }, 400);
+      }, 900);
+    }, 400);
+  }, 800);
+
+  function createSparkles() {
+    sparkles.innerHTML = "";
+    for (let i = 0; i < 14; i++) {
+      const d = document.createElement("div");
+      d.className = "dot";
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 30 + Math.random() * 25;
+      const x = Math.cos(angle) * radius + "px";
+      const y = Math.sin(angle) * radius + "px";
+      d.style.setProperty("--x", x);
+      d.style.setProperty("--y", y);
+      d.style.left = "50%";
+      d.style.top = "50%";
+      d.style.animationDelay = (Math.random() * 0.3) + "s";
+      sparkles.appendChild(d);
+    }
+    sparkles.style.opacity = 1;
+    setTimeout(() => {
+      sparkles.style.transition = "opacity .8s";
+      sparkles.style.opacity = 0;
+    }, 1800);
+  }
+</script>
+</body>
+</html>

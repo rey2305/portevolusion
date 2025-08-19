@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Instagram UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-size: cover;
+      overflow: hidden;
+    }
+
+    .login-container {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 40px;
+      width: 350px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      color: #fff;
+      text-align: center;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .logo img {
+      width: 100px;
+      margin-bottom: 25px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .input-group input::placeholder {
+      color: #ccc;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #3897f0;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background-color: #287ddf;
+    }
+
+    .divider {
+      margin: 25px 0;
+      text-align: center;
+      color: #aaa;
+      position: relative;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      height: 1px;
+      width: 40%;
+      background-color: #555;
+      position: absolute;
+      top: 50%;
+    }
+
+    .divider::before {
+      left: 0;
+    }
+
+    .divider::after {
+      right: 0;
+    }
+
+    .fb-login {
+      background: transparent;
+      border: 1px solid #3b5998;
+      color: #3b5998;
+      padding: 10px;
+      width: 100%;
+      border-radius: 10px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .fb-login:hover {
+      background: #3b5998;
+      color: white;
+    }
+
+    .fb-login img {
+      width: 18px;
+    }
+
+    .forgot-link {
+      display: block;
+      margin-top: 20px;
+      color: #aaa;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .signup-box {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .signup-box a {
+      color: #3897f0;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media screen and (max-width: 400px) {
+      .login-container {
+        width: 90%;
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram Logo" />
+    </div>
+
+    <form onsubmit="return handleLogin(event)">
+      <div class="input-group">
+        <input type="text" id="username" placeholder="Username or Email" required />
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Password" required />
+      </div>
+      <button type="submit" class="login-btn">Log In</button>
+
+      <div class="divider">OR</div>
+
+      <button class="fb-login" type="button">
+        <img src="https://static.xx.fbcdn.net/rsrc.php/v3/yx/r/YUDQO4q8j-G.png" alt="fb" />
+        Log in with Facebook
+      </button>
+
+      <a href="#" class="forgot-link">Forgot password?</a>
+    </form>
+
+    <div class="signup-box">
+      Don't have an account? <a href="#">Sign up</a>
+    </div>
+  </div>
+
+  <script>
+    function handleLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      
+      if (user && pass) {
+        alert(`Welcome, ${user}! (Simulasi login sukses)`);
+        // redirect atau backend bisa ditambahin nanti
+      } else {
+        alert("Isi dulu datanya ya!");
+      }
+    }
+  </script>
+</body>
+</html>

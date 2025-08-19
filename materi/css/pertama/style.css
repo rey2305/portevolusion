@@ -1,0 +1,102 @@
+/* selector tag */
+p {
+    color: rgb(85, 165, 152);
+    background-color: rgb(255, 0, 174);
+}
+/* selector class */
+.rynn-demigod{
+    color: rgb(217, 255, 0);
+    background-color: rgb(11, 228, 11);
+}
+/* selector id */
+#paragraf {
+    color: rgb(12, 237, 12);
+    background-color: black;
+    text-align: center;
+}
+/* selector atribut */
+input [type="text"] {
+    background:color black;
+    padding: 10px;
+    border: 1px solid greenyellow;
+    border-radius: 5px;
+}
+/* selector universal */
+*{
+    border: 1px solid violet ;
+}
+/* selector pseudo */
+a {
+    color: white;
+    background-color: blueviolet;
+    padding: 5px 10px;
+    text-decoration: none;
+    transition: 0,3s ease;
+
+}
+a:hover {
+  box-shadow: 0 0 10px cyan, 0 0 40px violet, 0 0 80px cyan;
+}
+.gatau {
+  font-size: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #0ff;
+  width: 0;
+  animation: typing 4s steps(40, end), blink-caret 0.7s step-end infinite;
+  text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #0ff;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 24ch }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: #0ff; }
+}
+
+/* Neon glow effect */
+.neon-glow {
+  font-size: 32px;
+  margin-top: 40px;
+  animation: neonPulse 2s infinite alternate;
+  text-shadow:
+    0 0 5px #00ffff,
+    0 0 10px #00ffff,
+    0 0 20px #00ffff,
+    0 0 40px #00ffff;
+}
+
+@keyframes neonPulse {
+  from {
+    text-shadow:
+      0 0 5px #00ffff,
+      0 0 10px #00ffff,
+      0 0 15px #00ffff;
+  }
+  to {
+    text-shadow:
+      0 0 10px #00ffff,
+      0 0 20px #00ffff,
+      0 0 30px #00ffff;
+ 
+}
+
+    }
+  
+.yaudah {
+  display: inline-block;
+  animation: rotateText 0.2s linear infinite;
+}
+
+@keyframes rotateText {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+

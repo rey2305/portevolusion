@@ -1,0 +1,30 @@
+/* flex-direction untuk mengatur arah */
+.container {
+    display: flex;
+    
+    height: 500px;
+    background-color:rgb(70, 222, 222);
+    align-items: center;
+        /* flex-direction untuk mengatur arah */
+        /* justify untuk mengatur posisi vertikal */
+        /* align-items untuk mengatur posisi sesuai flex-direction */
+        /* gap untuk mengatur jarak */
+        /* wrap untuk mengatur kalau item tidak muat di satu baris */
+        gap: 100px;
+        flex-wrap: wrap;
+}       
+
+
+.item {
+    flex: 1 1 100px;
+    align-self: flex-start;
+    order: 1;
+    width: 100px;
+    height: 100px;
+    background-color: cyan;
+    box-shadow: 0 0 10px rgb(255, 0, 0);
+    text-align: center;
+    margin: 10px;
+    color: goldenrod;
+    line-height: 100px;
+}

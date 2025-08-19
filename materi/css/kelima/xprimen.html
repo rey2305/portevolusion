@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hacking Terminal + Matrix</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: black;
+      color: #00ff00;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    #terminal {
+      position: relative;
+      z-index: 1;
+      padding: 20px;
+      white-space: pre-wrap;
+      font-size: 16px;
+    }
+
+    .typing::after {
+      content: '|';
+      animation: blink-caret 1s step-end infinite;
+    }
+
+    @keyframes blink-caret {
+      from, to { opacity: 0; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrixCanvas"></canvas>
+  <div id="terminal" class="typing"></div>
+
+  <script>
+    // TERMINAL TYPING EFFECT
+    const terminal = document.getElementById("terminal");
+    const lines = [
+      "Initializing terminal...",
+      "Accessing mainframe...",
+      "Bypassing firewall...",
+      "Establishing secure connection...",
+      "Decrypting passwords...",
+      "Root access granted.",
+      "Welcome, Ryyn.",
+      "",
+      ">>> Downloading classified data...",
+      ">>> File: PROJECT-ZECT.txt",
+      ">>> Status: 87% █████████░░░",
+      ">>> Transfer complete.",
+      "",
+      "Mission accomplished. Disconnecting..."
+    ];
+
+    let lineIndex = 0;
+    let charIndex = 0;
+
+    function typeLine() {
+      if (lineIndex < lines.length) {
+        if (charIndex < lines[lineIndex].length) {
+          terminal.innerHTML += lines[lineIndex].charAt(charIndex);
+          charIndex++;
+          setTimeout(typeLine, 30);
+        } else {
+          terminal.innerHTML += '\n';
+          charIndex = 0;
+          lineIndex++;
+          setTimeout(typeLine, 300);
+        }
+      }
+    }
+
+    window.onload = typeLine;
+
+    // MATRIX RAIN EFFECT
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    const katakana = 'アイウエオカキクケコサシスセソタチツテトナニヌネノマミムメモラリルレロワヲン';
+    const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const nums = '0123456789';
+    const matrixChars = katakana + latin + nums;
+
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const drops = Array.from({ length: columns }).fill(1);
+
+    function drawMatrix() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#0F0';
+      ctx.font = fontSize + 'px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height || Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    setInterval(drawMatrix, 33);
+  </script>
+</body>
+</html>
